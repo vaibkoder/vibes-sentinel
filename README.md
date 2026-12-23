@@ -4,6 +4,21 @@ A small framework for running anonymous surveys in a Telegram group. Members tap
 
 It runs on one Cloudflare Worker and one D1 database, and the free plan is enough. Surveys are JSON files.
 
+<table>
+  <tr>
+    <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/intro-dark.webp"><img src="docs/intro-light.webp" alt="Start screen of a survey, with the number of questions and an Anonymity by design button"></picture></td>
+    <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/slider-dark.webp"><img src="docs/slider-light.webp" alt="A question answered by dragging a slider, set to $45"></picture></td>
+    <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.webp"><img src="docs/results-light.webp" alt="Live results with a bar chart for each question"></picture></td>
+    <td width="25%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/anonymity-dark.webp"><img src="docs/anonymity-light.webp" alt="Explanation of how answers stay anonymous, with a key fingerprint to compare"></picture></td>
+  </tr>
+  <tr>
+    <td align="center">Start</td>
+    <td align="center">Answer</td>
+    <td align="center">Live results</td>
+    <td align="center">How it stays anonymous</td>
+  </tr>
+</table>
+
 ## Try it locally
 
 You need Node 22 or newer.
@@ -125,6 +140,7 @@ shared/    types and survey logic used by both sides
 src/       the app (React)
 worker/    the API, the bot and the token signing (Cloudflare Worker)
 scripts/   signing keys, and test data for local development
+docs/      screenshots for this page
 ```
 
 ## License
