@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vibes-sentinel",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/bot/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vibes-sentinel",
+      // Replace with the id printed by `npx wrangler d1 create vibes-sentinel`.
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    // Optional: your bot's username without the @. Left empty, it's looked up from the token.
+    "BOT_USERNAME": "",
+    // The Mini App short name you registered with @BotFather /newapp.
+    "MINI_APP_NAME": "survey",
+    // Public repo URL — powers "View source" and the AI verification prompts.
+    "REPO_URL": "",
+    // Optional: only members of this group/channel may answer (bot must be in it).
+    "GROUP_CHAT_ID": "",
+    // Comma-separated Telegram user ids allowed to use /post and /results (send the bot /id to see yours).
+    "ADMIN_USER_IDS": ""
+  }
+  // Secrets (set with `npx wrangler secret put NAME`): BOT_TOKEN, ID_SALT, BOT_WEBHOOK_SECRET
+}

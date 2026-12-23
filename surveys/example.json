@@ -1,0 +1,76 @@
+{
+  "id": "example",
+  "title": "Example survey",
+  "subtitle": "One of every question type.",
+  "description": "A few quick questions. Answers are anonymous, and everyone can see the results.",
+  "results": "live",
+  "questions": [
+    {
+      "id": "attended",
+      "type": "single",
+      "title": "Did you come to the last event?",
+      "options": [
+        { "value": "yes", "label": "Yes" },
+        { "value": "part", "label": "For part of it" },
+        { "value": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "missed_why",
+      "type": "single",
+      "title": "What got in the way?",
+      "followUp": true,
+      "showIf": { "question": "attended", "equals": "no" },
+      "options": ["The date", "The place", "Not my thing", "Something else"]
+    },
+    {
+      "id": "rating",
+      "type": "scale",
+      "title": "How was it?",
+      "min": 1,
+      "max": 5,
+      "minLabel": "Not great",
+      "maxLabel": "Loved it",
+      "showIf": { "question": "attended", "in": ["yes", "part"] }
+    },
+    {
+      "id": "next",
+      "type": "multi",
+      "title": "What should we do next?",
+      "description": "Pick up to two.",
+      "max": 2,
+      "options": [
+        "Dinner",
+        "A talk",
+        "Something outdoors",
+        "Games night",
+        { "value": "none", "label": "None of these", "exclusive": true }
+      ]
+    },
+    {
+      "id": "budget",
+      "type": "slider",
+      "title": "How much would you spend on a ticket?",
+      "min": 0,
+      "max": 200,
+      "softMax": 100,
+      "step": 5,
+      "default": 30,
+      "prefix": "$"
+    },
+    {
+      "id": "priorities",
+      "type": "ranking",
+      "title": "What matters most to you?",
+      "options": ["Who’s there", "The food", "The location", "The price"]
+    },
+    {
+      "id": "anything_else",
+      "type": "text",
+      "title": "Anything else you want to say?",
+      "optional": true,
+      "maxLength": 600
+    }
+  ],
+  "links": []
+}

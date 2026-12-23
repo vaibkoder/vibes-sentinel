@@ -1,0 +1,5 @@
+BOT_TOKEN=123456:your-bot-token
+ID_SALT=any-long-random-string
+BOT_WEBHOOK_SECRET=another-random-string
+# Lets the app run in a normal browser during local development. Never set in production.
+DEV_MODE=1
